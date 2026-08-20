@@ -93,6 +93,7 @@ export function RoadmapPage() {
 
   return (
     <div className="anim-rise">
+      <OnboardingStrip role={user.role} />
       {/* ── Заголовок страницы ── */}
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -287,5 +288,54 @@ function FilterSelect({ value, placeholder, options, onChange }:
       </select>
       <Icon name="chevronD" size={12} className={`pointer-events-none absolute right-2 ${active ? 'text-brand' : 'text-mute'}`} />
     </span>
+  );
+}
+
+// ─── Гид первого входа ─────────────────────────────────────────────────────
+function OnboardingStrip({ role }: { role: string }) {
+  const [open, setOpen] = useState(() => {
+    try { return !localStorage.getItem('rm27.onboarded'); } catch { return false; }
+  });
+  if (!open) return null;
+  const close = () => { try { localStorage.setItem('rm27.onboarded', '1'); } catch { /* noop */ } setOpen(false); };
+
+  const steps =
+    role === 'director'
+      ? [
+          'Каждая полоса — один релиз, ромб на конце — месяц фактического запуска',
+          'Клик по полосе открывает карточку: описание, ЦА, эффекты, история',
+          'В разделе «Согласование» — очередь релизов, ожидающих вашего решения',
+          '«Аналитика» покажет перегруженные месяцы и проблемные места',
+        ]
+      : [
+          'Каждая полоса — один релиз, ромб на конце — месяц фактического запуска',
+          '«Добавить релиз» → название, продукт, месяц начала и месяц запуска',
+          'В карточке релиза нажмите «На согласование» — он уйдёт директору',
+          'Через меню профиля справа можно выйти и войти под другой ролью',
+        ];
+
+  return (
+    <div className="anim-rise relative mb-4 overflow-hidden rounded-xl bg-petrol shadow-[0_6px_24px_rgba(11,37,48,0.28)]">
+      <div className="bg-sidelight pointer-events-none absolute inset-0 opacity-50" />
+      <div className="absolute inset-y-0 left-0 w-1 bg-[#e8b04b]" />
+      <div className="relative flex flex-col gap-4 p-4 md:flex-row md:items-center md:gap-6 md:py-3.5 md:pl-6 md:pr-4">
+        <div className="shrink-0">
+          <p className="font-display text-[14px] font-bold text-white">С чего начать</p>
+          <p className="mt-0.5 font-mono text-[10.5px] text-[#7e9aa5]">одноразовая подсказка</p>
+        </div>
+        <div className="grid flex-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((t, i) => (
+            <div key={t} className="flex items-start gap-2">
+              <span className="mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#e8b04b] font-mono text-[11px] font-bold text-petrol">{i + 1}</span>
+              <span className="text-[12px] leading-snug text-[#c3d3d9]">{t}</span>
+            </div>
+          ))}
+        </div>
+        <button onClick={close}
+          className="shrink-0 self-start rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold text-white transition-colors hover:bg-white/20 md:self-center">
+          Понятно
+        </button>
+      </div>
+    </div>
   );
 }

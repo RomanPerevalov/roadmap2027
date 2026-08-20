@@ -559,6 +559,21 @@ export function LoginPage() {
               <div className="flex items-center gap-2"><span className="w-20 truncate text-[10.5px] font-bold text-[#9db4bc]">Wi-Fi</span><span className="anim-bar h-3 rounded bg-white/40" style={{ width: '34%', marginLeft: '50%', animationDelay: '0.3s' }} /></div>
             </div>
           </div>
+          <div className="mt-6">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#5f7d87]">Попробуйте за 2 минуты</p>
+            <div className="mt-3 space-y-2.5">
+              {[
+                'Войдите как продуктолог — создайте релиз: начало Январь, запуск Апрель',
+                'В карточке релиза нажмите «На согласование»',
+                'Войдите как директор — релиз уже ждёт решения в разделе «Согласование»',
+              ].map((t, i) => (
+                <div key={t} className="flex items-start gap-2.5">
+                  <span className="mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#e8b04b] font-mono text-[11px] font-bold text-petrol">{i + 1}</span>
+                  <span className="text-[12.5px] leading-snug text-[#c3d3d9]">{t}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
         <p className="relative font-mono text-[11px] text-[#5f7d87]">Линейка → Продукт → Релиз · минимальная единица — месяц</p>
       </div>
