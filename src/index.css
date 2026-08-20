@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Unbounded", "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-paper: #eef1ef;
+  --color-surface: #fbfcfb;
+  --color-ink: #16242a;
+  --color-ink-soft: #41565d;
+  --color-mute: #6d8088;
+  --color-edge: #d8e0dd;
+  --color-edge-soft: #e5eae8;
+
+  --color-petrol: #0b2530;
+  --color-petrol-2: #103644;
+  --color-brand: #0e6e78;
+  --color-brand-soft: #e0efee;
+
+  --color-draft: #7c8b90;
+  --color-review: #d9820f;
+  --color-ok: #177a55;
+  --color-bad: #c2452f;
+  --color-warn: #b97f10;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* фоновая сетка «миллиметровки» */
+.bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(11, 37, 48, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 37, 48, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-sidelight {
+  background-image: radial-gradient(rgba(232, 176, 75, 0.14) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+/* ─── статусы ─── */
+.bar-draft    { background: repeating-linear-gradient(135deg, #e3e9e9 0 6px, #d5ddde 6px 12px); border: 1px solid #a9b8bc; }
+.bar-review   { background: linear-gradient(180deg, #f2a63c, #e08d16); border: 1px solid #b06d0a; box-shadow: 0 2px 6px rgba(217, 130, 15, 0.35); }
+.bar-approved { background: linear-gradient(180deg, #2c9a6d, #177a55); border: 1px solid #0e5c3f; box-shadow: 0 2px 6px rgba(23, 122, 85, 0.32); }
+.bar-rejected { background: repeating-linear-gradient(135deg, #f2ded9 0 6px, #e9ccc5 6px 12px); border: 1px dashed #c2452f; }
+
+.mk-draft    { background: #5c6d73; }
+.mk-review   { background: #a3610a; }
+.mk-approved { background: #0e5c3f; }
+.mk-rejected { background: #c2452f; }
+
+.pill-draft    { background: #e8edee; color: #4d6067; border: 1px solid #c6d2d4; }
+.pill-review   { background: #fbeed6; color: #8a5a08; border: 1px solid #eccf9d; }
+.pill-approved { background: #ddefe5; color: #115c3f; border: 1px solid #aed4c0; }
+.pill-rejected { background: #f9e4df; color: #8f2f1d; border: 1px solid #e5b5a9; }
+
+.dot-draft    { background: #7c8b90; }
+.dot-review   { background: #d9820f; }
+.dot-approved { background: #177a55; }
+.dot-rejected { background: #c2452f; }
+
+/* ─── анимации ─── */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes popin { from { opacity: 0; transform: scale(0.96) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 130, 15, 0.45); } 55% { box-shadow: 0 0 0 6px rgba(217, 130, 15, 0); } }
+@keyframes shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.anim-rise    { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.anim-slidein { animation: slidein 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.anim-popin   { animation: popin 0.22s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.anim-fadein  { animation: fadein 0.25s ease both; }
+.anim-bar     { transform-origin: left center; animation: bar-grow 0.6s cubic-bezier(0.25, 0.8, 0.3, 1) both; }
+.pulse-review { animation: pulse-dot 1.8s ease-out infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, #e4e9e7 25%, #f2f5f3 50%, #e4e9e7 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+/* ─── полосы прокрутки ─── */
+.scroll-thin::-webkit-scrollbar { height: 10px; width: 10px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #c3cfcb; border-radius: 8px; border: 2px solid var(--color-paper); }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background: #9fb1ac; }
+
+/* ─── панель релиза ─── */
+.panel-shadow { box-shadow: -18px 0 44px rgba(11, 37, 48, 0.14); }
+
+input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+
+/* ─── печать (PDF) ─── */
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 9mm; }
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-flat { overflow: visible !important; }
+}
